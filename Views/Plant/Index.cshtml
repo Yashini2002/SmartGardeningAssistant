@@ -1,0 +1,55 @@
+@model IEnumerable<SmartGardeningAssistant.Models.Plant>
+
+@{
+    ViewData["Title"] = "All Plants";
+}
+
+<div class="container">
+    <h1 class="mb-4">🌿 All Plants</h1>
+    
+    <!-- Search and Filter -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <form asp-action="Index" method="get" class="d-flex">
+                <input type="text" name="searchString" class="form-control me-2" 
+                       placeholder="Search plants..." value="@ViewBag.CurrentSearch" />
+                <button type="submit" class="btn btn-success">Search</button>
+            </form>
+        </div>
+        <div class="col-md-4">
+            <select class="form-select" onchange="window.location.href='/Plant?category='+this.value">
+                <option value="">All Categories</option>
+                <option value="Vegetable">Vegetables</option>
+                <option value="Fruit">Fruits</option>
+                <option value="Flower">Flowers</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var plant in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(plant.ImageUrl))
+                    {
+                        <img src="@plant.ImageUrl" class="card-img-top" alt="@plant.Name" style="height: 200px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <span class="display-1">🌱</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@plant.Name</h5>
+                        <span class="badge bg-info">@plant.Category</span>
+                        <span class="badge bg-secondary">@plant.DaysToMaturity days</span>
+                        <p class="card-text mt-2">@plant.Description.Substring(0, Math.Min(plant.Description.Length, 100))...</p>
+                        <a href="/Plant/Details/@plant.Id" class="btn btn-outline-success">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

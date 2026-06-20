@@ -1,0 +1,108 @@
+@model SmartGardeningAssistant.Models.Plant
+
+@{
+    ViewData["Title"] = $"{Model.Name} - Growing Guide";
+}
+
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/Plant">Plants</a></li>
+            <li class="breadcrumb-item active">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h1 class="display-6">@Model.Name</h1>
+            <p class="mb-0"><em>@Model.ScientificName</em></p>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded" />
+                    }
+                    else
+                    {
+                        <div class="bg-light p-5 text-center rounded">
+                            <span class="display-1">🌱</span>
+                        </div>
+                    }
+                    <div class="mt-3">
+                        <span class="badge bg-info">@Model.Category</span>
+                        <span class="badge bg-secondary">@Model.GrowingSeason</span>
+                        <span class="badge bg-warning text-dark">@Model.DaysToMaturity days</span>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <h3>Description</h3>
+                    <p>@Model.Description</p>
+                    
+                    <h4 class="mt-4">Growing Requirements</h4>
+                    <table class="table table-sm">
+                        <tr>
+                            <th>Sunlight</th>
+                            <td>@Model.SunlightRequired</td>
+                        </tr>
+                        <tr>
+                            <th>Water</th>
+                            <td>@Model.WaterRequirement</td>
+                        </tr>
+                        <tr>
+                            <th>Soil</th>
+                            <td>@Model.SoilType</td>
+                        </tr>
+                        <tr>
+                            <th>Space per plant</th>
+                            <td>@Model.SpaceRequired sq ft</td>
+                        </tr>
+                        <tr>
+                            <th>Planting depth</th>
+                            <td>@Model.PlantingDepth inches</td>
+                        </tr>
+                        <tr>
+                            <th>Plant spacing</th>
+                            <td>@Model.PlantSpacing inches</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.GrowthStages != null && Model.GrowthStages.Any())
+    {
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h3 class="mb-0">📈 Growth Stages</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @foreach (var stage in Model.GrowthStages.OrderBy(s => s.Id))
+                    {
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">@stage.StageName</h5>
+                                    <p class="card-text"><small class="text-muted">Duration: @stage.DurationDays days</small></p>
+                                    <p class="card-text">@stage.Description</p>
+                                    <div class="alert alert-light">
+                                        <strong>Care:</strong> @stage.CareInstructions
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        <a asp-action="Recommend" class="btn btn-success">Get More Recommendations</a>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+.plant-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.category-vegetable { color: #28a745; }
+.category-fruit { color: #fd7e14; }
+.category-flower { color: #dc3545; }
+.category-herb { color: #6f42c1; }

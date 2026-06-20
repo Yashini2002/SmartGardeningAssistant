@@ -1,0 +1,94 @@
+@model SmartGardeningAssistant.ViewModels.RecommendationViewModel
+
+@{
+    ViewData["Title"] = "Get Plant Recommendations";
+}
+
+<div class="container">
+    <h1 class="mb-4">🌿 Find Your Perfect Plants</h1>
+    <p class="lead">Tell us about your gardening space and conditions, and we'll recommend the best plants for you.</p>
+
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <form asp-action="Recommend" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="SpaceAvailable" class="form-label"></label>
+                            <input asp-for="SpaceAvailable" class="form-control" />
+                            <span asp-validation-for="SpaceAvailable" class="text-danger"></span>
+                            <small class="form-text text-muted">How many square feet do you have available for gardening?</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Sunlight" class="form-label"></label>
+                            <select asp-for="Sunlight" class="form-select">
+                                <option value="">Select sunlight condition</option>
+                                <option value="Full Sun">Full Sun (6+ hours)</option>
+                                <option value="Partial">Partial Sun (3-6 hours)</option>
+                                <option value="Shade">Shade (less than 3 hours)</option>
+                            </select>
+                            <span asp-validation-for="Sunlight" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Watering" class="form-label"></label>
+                            <select asp-for="Watering" class="form-select">
+                                <option value="">Select watering frequency</option>
+                                <option value="High">Daily (High water requirement)</option>
+                                <option value="Medium">Every 2-3 days (Medium)</option>
+                                <option value="Low">Once a week (Low)</option>
+                            </select>
+                            <span asp-validation-for="Watering" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SoilType" class="form-label"></label>
+                            <select asp-for="SoilType" class="form-select">
+                                <option value="">Select soil type</option>
+                                <option value="Sandy">Sandy</option>
+                                <option value="Loam">Loam</option>
+                                <option value="Clay">Clay</option>
+                                <option value="Rich">Rich/Organic</option>
+                            </select>
+                            <span asp-validation-for="SoilType" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="GrowingSeason" class="form-label"></label>
+                            <select asp-for="GrowingSeason" class="form-select">
+                                <option value="">Select growing season</option>
+                                <option value="Yala">Yala (May - September)</option>
+                                <option value="Maha">Maha (October - March)</option>
+                                <option value="Year-round">Year-round</option>
+                            </select>
+                            <span asp-validation-for="GrowingSeason" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg">Get Recommendations</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">💡 Sri Lanka Climate Tips</h5>
+                    <ul class="list-unstyled">
+                        <li>✓ Average temperature: 27-32°C</li>
+                        <li>✓ Two main seasons: Yala and Maha</li>
+                        <li>✓ High humidity suitable for tropical plants</li>
+                        <li>✓ Rich biodiversity with many native species</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
